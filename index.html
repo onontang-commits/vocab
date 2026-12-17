@@ -1550,7 +1550,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200 text-xs">
           <div>
             <span class="font-extrabold text-slate-800">版本 #1</span>
-            <span class="text-slate-500 ml-1.5">2026/12/17 15:38:04</span>
+            <span class="text-slate-500 ml-1.5">2026/12/17 15:41:54</span>
             <p class="text-[11px] text-indigo-700 font-semibold mt-0.5">3 個分組・26 個生字</p>
           </div>
           <button type="button" onclick="restoreRevisionByIndex(0)" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold shrink-0">
@@ -5345,9 +5345,12 @@ Return ONLY valid JSON: {"sentences": [{"en": "English sentence", "zh": "繁體�
           'Content-Type': 'application/json'
         };
 
-        // 1. Fetch existing file SHA (required by GitHub to overwrite)
+        // 1. Fetch existing file SHA (bypass browser cache so we always get the latest SHA)
         let sha = '';
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
+          headers,
+          cache: 'no-store'
+        });
         if (getRes.ok) {
           const existing = await getRes.json();
           sha = existing.sha || '';
